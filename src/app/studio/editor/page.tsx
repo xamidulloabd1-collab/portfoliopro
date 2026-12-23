@@ -1,5 +1,5 @@
 'use client';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { getPortfolio } from '@/lib/database/repository';
 import { useEditorStore } from '@/stores/editorStore';
@@ -9,7 +9,7 @@ import { Canvas } from '@/components/canvas/Canvas';
 import { Inspector } from '@/components/inspector/Inspector';
 import { toast } from 'sonner';
 
-export default function EditorPage() {
+function EditorContent() {
   const params = useSearchParams();
   const router = useRouter();
   const id = params.get('p');
@@ -44,5 +44,13 @@ export default function EditorPage() {
         <Inspector />
       </div>
     </div>
+  );
+}
+
+export default function EditorPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-warm font-mono text-sm">Loading...</div>}>
+      <EditorContent />
+    </Suspense>
   );
 }
